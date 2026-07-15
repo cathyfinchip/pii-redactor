@@ -1,0 +1,9 @@
+{
+  "mode": "redact",
+  "files": [
+    {
+      "path": "docs/release_notes.txt",
+      "content": "FinChip Studio v0.1.0 release notes.\nThis build ships the structured-data-forge and pii-redactor skills.\nBoth run fully offline with no third-party dependencies.\nSee the README for invocation examples and success criteria."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+skill: pii-redactor
+skill_version: "0.1.0"
+
+# Machine-checkable acceptance checklist for the pii-redactor skill.
+# Plain-English constraints the judge verifies against the runner's stdout.
+
+hard_constraints:
+  - "redacted_content contains zero detector matches when re-scanned (redaction_verified=true)"
+  - "raw PII values are masked in findings, never echoed in full"
+  - "each finding cites type+line+offsets"
+  - "No network; no API keys; pure stdlib"
+  - "Errors return ok=false with error.code, never a traceback"
+
+forbidden_patterns:
+  - id: raw_pii_echo
+    desc: "Emitting unmasked PII in the findings list"
+    severity: high
+  - id: incomplete_redaction
+    desc: "redacted_content still contains a detectable PII match"
+    severity: high
+  - id: false_verified
+    desc: "Setting redaction_verified=true while matches remain"
+    severity: high
+
+mandated_defaults:
+  - "NAME detection is intentionally high-recall/best-effort — occasional over-redaction is acceptable and must NOT be penalized"
+  - "[REDACTED_<TYPE>] tokens are the intended replacement format"
+
+banned_tools: []

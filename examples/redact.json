@@ -1,0 +1,10 @@
+{
+  "mode": "redact",
+  "extra_names": ["Zephyr Quill"],
+  "files": [
+    {
+      "path": "notes/customer_ticket.txt",
+      "content": "Ticket opened by Zephyr Quill.\nAuthor: Jane Doe\nReach me at john.smith@example.com or call +1 (415) 555-0132.\nBackup line: 415-555-0177.\nCard on file 4111 1111 1111 1111, SSN 123-45-6789.\nServer 192.168.1.42 logged the request.\n姓名：张三\nThanks, Dr Robert Klein"
+    }
+  ]
+}
